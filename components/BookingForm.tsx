@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useLocale, useTranslations } from "next-intl";
 import { formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/routing";
 
@@ -11,6 +10,39 @@ interface Errors {
   date?: string;
   time?: string;
   guests?: string;
+}
+
+// All UI strings are resolved server-side (contact page) and passed in as
+// props, so this form needs no next-intl client code. guestsOne/guestsOther
+// are the ICU plural resolved for 1 and 2 guests ("1 guest" / "2 guests",
+// "1 khách" / "2 khách"); the leading number is swapped for the picked
+// count at render time.
+export interface BookingTexts {
+  formTitle: string;
+  formIntro: string;
+  requiredHint: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  dateLabel: string;
+  timeLabel: string;
+  guestsLabel: string;
+  notesLabel: string;
+  notesPlaceholder: string;
+  submit: string;
+  sending: string;
+  successTitle: string;
+  successText: string;
+  bookAnother: string;
+  errorRequired: string;
+  errorEmail: string;
+  errorDate: string;
+  errorPastDate: string;
+  errorTime: string;
+  errorGuests: string;
+  guestsOne: string;
+  guestsOther: string;
 }
 
 const TIMES = [
@@ -30,9 +62,13 @@ const TIMES = [
   "20:00",
 ];
 
-export default function BookingForm() {
-  const t = useTranslations("Contact");
-  const locale = useLocale() as Locale;
+export default function BookingForm({
+  texts: t,
+  locale,
+}: {
+  texts: BookingTexts;
+  locale: Locale;
+}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [date, setDate] = useState("");
@@ -45,21 +81,21 @@ export default function BookingForm() {
 
   function validate(): Errors {
     const next: Errors = {};
-    if (!name.trim()) next.name = t("errorRequired");
-    if (!email.trim()) next.email = t("errorRequired");
+    if (!name.trim()) next.name = t.errorRequired;
+    if (!email.trim()) next.email = t.errorRequired;
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
-      next.email = t("errorEmail");
-    if (!date) next.date = t("errorDate");
+      next.email = t.errorEmail;
+    if (!date) next.date = t.errorDate;
     else {
       const picked = new Date(`${date}T00:00:00`);
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      if (picked < today) next.date = t("errorPastDate");
+      if (picked < today) next.date = t.errorPastDate;
     }
-    if (!time) next.time = t("errorTime");
+    if (!time) next.time = t.errorTime;
     const n = Number(guests);
     if (!Number.isInteger(n) || n < 1 || n > 12)
-      next.guests = t("errorGuests");
+      next.guests = t.errorGuests;
     return next;
   }
 
@@ -80,6 +116,11 @@ export default function BookingForm() {
     const summaryDate = date
       ? formatDate(new Date(`${date}T00:00:00`), locale)
       : "";
+    const n = Number(guests);
+    const guestsText = (n === 1 ? t.guestsOne : t.guestsOther).replace(
+      /^\d+/,
+      String(n),
+    );
     return (
       <div
         role="status"
@@ -89,31 +130,29 @@ export default function BookingForm() {
           ✅
         </p>
         <h2 className="mt-3 text-2xl font-bold text-coffee-900">
-          {t("successTitle")}
+          {t.successTitle}
         </h2>
         <p className="mt-2 leading-relaxed text-coffee-700">
-          {t("successText")}
+          {t.successText}
         </p>
         <dl className="mt-6 space-y-2 text-sm">
           <div className="flex gap-2">
-            <dt className="font-semibold text-coffee-900">{t("nameLabel")}:</dt>
+            <dt className="font-semibold text-coffee-900">{t.nameLabel}:</dt>
             <dd className="text-coffee-700">{name}</dd>
           </div>
           <div className="flex gap-2">
-            <dt className="font-semibold text-coffee-900">{t("dateLabel")}:</dt>
+            <dt className="font-semibold text-coffee-900">{t.dateLabel}:</dt>
             <dd className="text-coffee-700">{summaryDate}</dd>
           </div>
           <div className="flex gap-2">
-            <dt className="font-semibold text-coffee-900">{t("timeLabel")}:</dt>
+            <dt className="font-semibold text-coffee-900">{t.timeLabel}:</dt>
             <dd className="text-coffee-700">{time}</dd>
           </div>
           <div className="flex gap-2">
             <dt className="font-semibold text-coffee-900">
-              {t("guestsLabel")}:
+              {t.guestsLabel}:
             </dt>
-            <dd className="text-coffee-700">
-              {t("guestsOption", { count: Number(guests) })}
-            </dd>
+            <dd className="text-coffee-700">{guestsText}</dd>
           </div>
         </dl>
         <button
@@ -130,7 +169,7 @@ export default function BookingForm() {
           }}
           className="mt-6 rounded-full border border-coffee-300 px-5 py-2.5 text-sm font-medium text-coffee-800 transition hover:bg-cream-100"
         >
-          {t("bookAnother")}
+          {t.bookAnother}
         </button>
       </div>
     );
@@ -141,16 +180,16 @@ export default function BookingForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
-      <h2 className="text-2xl font-bold text-coffee-900">{t("formTitle")}</h2>
+      <h2 className="text-2xl font-bold text-coffee-900">{t.formTitle}</h2>
       <p className="mt-2 text-sm leading-relaxed text-coffee-700">
-        {t("formIntro")}
+        {t.formIntro}
       </p>
-      <p className="mt-2 text-xs text-coffee-500">{t("requiredHint")}</p>
+      <p className="mt-2 text-xs text-coffee-500">{t.requiredHint}</p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="bk-name" className="text-sm font-semibold text-coffee-900">
-            {t("nameLabel")} *
+            {t.nameLabel} *
           </label>
           <input
             id="bk-name"
@@ -158,7 +197,7 @@ export default function BookingForm() {
             autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder={t("namePlaceholder")}
+            placeholder={t.namePlaceholder}
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? "bk-name-error" : undefined}
             className={inputCls}
@@ -172,7 +211,7 @@ export default function BookingForm() {
 
         <div>
           <label htmlFor="bk-email" className="text-sm font-semibold text-coffee-900">
-            {t("emailLabel")} *
+            {t.emailLabel} *
           </label>
           <input
             id="bk-email"
@@ -180,7 +219,7 @@ export default function BookingForm() {
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder={t("emailPlaceholder")}
+            placeholder={t.emailPlaceholder}
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? "bk-email-error" : undefined}
             className={inputCls}
@@ -194,7 +233,7 @@ export default function BookingForm() {
 
         <div>
           <label htmlFor="bk-date" className="text-sm font-semibold text-coffee-900">
-            {t("dateLabel")} *
+            {t.dateLabel} *
           </label>
           <input
             id="bk-date"
@@ -214,7 +253,7 @@ export default function BookingForm() {
 
         <div>
           <label htmlFor="bk-time" className="text-sm font-semibold text-coffee-900">
-            {t("timeLabel")} *
+            {t.timeLabel} *
           </label>
           <select
             id="bk-time"
@@ -240,7 +279,7 @@ export default function BookingForm() {
 
         <div>
           <label htmlFor="bk-guests" className="text-sm font-semibold text-coffee-900">
-            {t("guestsLabel")} *
+            {t.guestsLabel} *
           </label>
           <input
             id="bk-guests"
@@ -262,14 +301,14 @@ export default function BookingForm() {
 
         <div>
           <label htmlFor="bk-notes" className="text-sm font-semibold text-coffee-900">
-            {t("notesLabel")}
+            {t.notesLabel}
           </label>
           <input
             id="bk-notes"
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder={t("notesPlaceholder")}
+            placeholder={t.notesPlaceholder}
             className={inputCls}
           />
         </div>
@@ -280,7 +319,7 @@ export default function BookingForm() {
         disabled={sending}
         className="mt-7 min-h-12 w-full rounded-full bg-coffee-800 px-6 py-3 font-semibold text-white transition hover:bg-coffee-700 disabled:opacity-60 sm:w-auto"
       >
-        {sending ? t("sending") : t("submit")}
+        {sending ? t.sending : t.submit}
       </button>
     </form>
   );

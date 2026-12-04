@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
-import BookingForm from "@/components/BookingForm";
+import BookingForm, { type BookingTexts } from "@/components/BookingForm";
 
 export async function generateMetadata({
   params,
@@ -27,6 +27,36 @@ export default async function ContactPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Contact");
+  // Form strings resolved here (server) and passed as props — the form
+  // needs no next-intl client code. The ICU plural is resolved for 1 and
+  // 2 guests; the form swaps the leading number for the picked count.
+  const texts: BookingTexts = {
+    formTitle: t("formTitle"),
+    formIntro: t("formIntro"),
+    requiredHint: t("requiredHint"),
+    nameLabel: t("nameLabel"),
+    namePlaceholder: t("namePlaceholder"),
+    emailLabel: t("emailLabel"),
+    emailPlaceholder: t("emailPlaceholder"),
+    dateLabel: t("dateLabel"),
+    timeLabel: t("timeLabel"),
+    guestsLabel: t("guestsLabel"),
+    notesLabel: t("notesLabel"),
+    notesPlaceholder: t("notesPlaceholder"),
+    submit: t("submit"),
+    sending: t("sending"),
+    successTitle: t("successTitle"),
+    successText: t("successText"),
+    bookAnother: t("bookAnother"),
+    errorRequired: t("errorRequired"),
+    errorEmail: t("errorEmail"),
+    errorDate: t("errorDate"),
+    errorPastDate: t("errorPastDate"),
+    errorTime: t("errorTime"),
+    errorGuests: t("errorGuests"),
+    guestsOne: t("guestsOption", { count: 1 }),
+    guestsOther: t("guestsOption", { count: 2 }),
+  };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -80,7 +110,7 @@ export default async function ContactPage({
         </aside>
 
         <div className="lg:col-span-3">
-          <BookingForm />
+          <BookingForm texts={texts} locale={locale as Locale} />
         </div>
       </div>
     </div>

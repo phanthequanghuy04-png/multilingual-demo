@@ -1,6 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { formatPrice } from "@/lib/format";
 import { BASE_PATH, type Locale } from "@/i18n/routing";
@@ -66,13 +66,13 @@ export default async function HomePage({
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href="/menu"
+                href={`/${loc}/menu/`}
                 className="min-h-12 rounded-full bg-cream-50 px-6 py-3 font-semibold text-coffee-900 transition hover:bg-white"
               >
                 {t("heroCtaMenu")}
               </Link>
               <Link
-                href="/contact"
+                href={`/${loc}/contact/`}
                 className="min-h-12 rounded-full border-2 border-cream-50 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
               >
                 {t("heroCtaBook")}
@@ -154,7 +154,7 @@ export default async function HomePage({
             ))}
         </div>
         <Link
-          href="/menu"
+          href={`/${loc}/menu/`}
           className="mt-7 inline-block min-h-12 rounded-full bg-coffee-800 px-6 py-3 font-semibold text-white transition hover:bg-coffee-700"
         >
           {t("menuPreviewCta")}
@@ -211,7 +211,7 @@ export default async function HomePage({
           <h2 className="text-2xl font-bold">{t("visitTitle")}</h2>
           <p className="mt-3 leading-relaxed">{t("visitText")}</p>
           <Link
-            href="/contact"
+            href={`/${loc}/contact/`}
             className="mt-5 inline-block min-h-12 rounded-full bg-white px-6 py-3 font-semibold text-leaf-700 transition hover:bg-cream-100"
           >
             {t("visitCta")}

@@ -1,7 +1,8 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
+import type { Locale } from "@/i18n/routing";
 
-export default function Footer() {
+export default function Footer({ locale }: { locale: Locale }) {
   const t = useTranslations("Footer");
   const nav = useTranslations("Nav");
 
@@ -27,7 +28,7 @@ export default function Footer() {
             ).map((key) => (
               <li key={key}>
                 <Link
-                  href={key === "home" ? "/" : `/${key}`}
+                  href={key === "home" ? `/${locale}/` : `/${locale}/${key}/`}
                   className="text-cream-200 underline-offset-4 hover:underline"
                 >
                   {nav(key)}

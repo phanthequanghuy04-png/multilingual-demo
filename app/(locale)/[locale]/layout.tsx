@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { hasLocale } from "next-intl";
 import { routing, SITE_URL, LOCALE_META, type Locale } from "@/i18n/routing";
-import Header from "@/components/Header";
+import Header, { type NavLabels } from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Be_Vietnam_Pro, Playfair_Display } from "next/font/google";
 import "../../globals.css";
@@ -75,9 +75,24 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
 
   setRequestLocale(locale);
-  const messages = await getMessages();
   const tCommon = await getTranslations({ locale, namespace: "Common" });
+  const tNav = await getTranslations({ locale, namespace: "Nav" });
   const dir = RTL_LOCALES.includes(locale) ? "rtl" : "ltr";
+  // Nav strings are resolved here (server) and passed to the client Header
+  // as props — no next-intl client provider, so no i18n runtime ships to
+  // the browser. Server components keep using next-intl/server.
+  const navLabels: NavLabels = {
+    brand: tNav("brand"),
+    home: tNav("home"),
+    menu: tNav("menu"),
+    about: tNav("about"),
+    gallery: tNav("gallery"),
+    contact: tNav("contact"),
+    bookTable: tNav("bookTable"),
+    openMenu: tNav("openMenu"),
+    closeMenu: tNav("closeMenu"),
+    switcherLabel: tNav("switcherLabel"),
+  };
 
   // This is a root layout (one per route group): it renders <html>/<body>
   // itself, so <html lang> is correct per locale and no duplicate tags
@@ -87,19 +102,17 @@ export default async function LocaleLayout({
       <body
         className={`${sans.variable} ${display.variable} flex min-h-screen flex-col`}
       >
-        <NextIntlClientProvider messages={messages}>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-coffee-800 focus:px-4 focus:py-2 focus:text-white"
-          >
-            {tCommon("skipToContent")}
-          </a>
-          <Header />
-          <main id="main-content" className="grow">
-            {children}
-          </main>
-          <Footer />
-        </NextIntlClientProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-coffee-800 focus:px-4 focus:py-2 focus:text-white"
+        >
+          {tCommon("skipToContent")}
+        </a>
+        <Header labels={navLabels} locale={locale as Locale} />
+        <main id="main-content" className="grow">
+          {children}
+        </main>
+        <Footer locale={locale as Locale} />
       </body>
     </html>
   );

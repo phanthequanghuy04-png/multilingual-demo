@@ -29,12 +29,14 @@ Lighthouse 13, run against the production static build on a local server. Full J
 
 | Page | Device | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- | --- | --- |
-| `/en/` | Desktop | 99 | 100 | 100 | 100 |
-| `/vi/` | Desktop | 99 | 100 | 100 | 100 |
-| `/en/` | Mobile | 76–86* | 100 | 100 | 100 |
-| `/vi/` | Mobile | 76–78* | 100 | 100 | 100 |
+| `/en/` | Desktop | 100 | 100 | 100 | 100 |
+| `/vi/` | Desktop | 100 | 100 | 100 | 100 |
+| `/en/` | Mobile | 72–83* | 100 | 100 | 100 |
+| `/vi/` | Mobile | 80* | 100 | 100 | 100 |
 
-\* Mobile Performance is the one number below my 90 target. Five runs on this machine gave 66–86 (median ≈ 78, LCP ≈ 3.0 s under Lighthouse's simulated Slow 4G + 4× CPU throttling). The bottleneck is the Next.js/React runtime JavaScript under CPU throttling, not the images (hero is 82 KB on phones, all images compressed). On real hosting and real phones it will be faster — but I am reporting the measured number, not the hoped-for one.
+\* Mobile Performance is still below my 90 target. Measured 2026-12-05, after one JS-reduction pass (see below): EN mobile gave 72 / 83 / 83 across 3 runs (median 83, LCP ≈ 2.4 s, TBT ≈ 570 ms), VI mobile 80 in 1 run (LCP ≈ 2.7 s). The baseline just before the pass was EN 86 / 94 / 86 (median 86), VI 87 — so the score did not improve within run-to-run variance, which is wide on this machine (one baseline run hit 94, one after-run dipped to 72 with TBT 1.5 s while other work was running on the same machine). The bottleneck is still the Next.js/React runtime JavaScript under Lighthouse's simulated Slow 4G + 4× CPU throttling, not the images (hero is 82 KB on phones, all images compressed). On real hosting and real phones it will be faster — but I am reporting the measured number, not the hoped-for one.
+
+**JS-reduction pass (2026-12-05):** next-intl now runs server-side only. The header, language switcher and booking form no longer import it in the browser: all strings are resolved on the server and passed as props, internal links use plain `next/link`, and the switcher is plain links (`/en/about` → `/vi/about`). `i18n/navigation.ts` is deleted. Shipped JS on the homepage fell by 47 KB raw (~15 KB gzip) and the page HTML by ~9 KB (total page weight 524 → 506 KB). (The unused-JS audit reads 30 KB in both the before and after runs, so that figure did not move.) The mobile score still did not clear 90, so the shortfall stands as recorded above.
 
 ## How i18n works here
 
