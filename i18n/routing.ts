@@ -12,6 +12,11 @@ export type Locale = (typeof routing.locales)[number];
 export const SITE_URL =
   "https://phanthequanghuy04-png.github.io/multilingual-demo";
 
+/** Must match `basePath` in next.config.ts. Plain <img> tags (which
+ * next/image doesn't rewrite) need this prefix; next/image and Link
+ * add it automatically. */
+export const BASE_PATH = "/multilingual-demo";
+
 export const LOCALE_META: Record<
   Locale,
   { ogLocale: string; htmlLang: string }

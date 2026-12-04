@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
-import type { Locale } from "@/i18n/routing";
+import { BASE_PATH, type Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
   params,
@@ -20,14 +20,14 @@ export async function generateMetadata({
 }
 
 const PHOTOS = [
-  { src: "/images/interior.jpg", caption: "caption2" },
-  { src: "/images/cafe-people.jpg", caption: "caption3" },
-  { src: "/images/counter.jpg", caption: "caption4" },
-  { src: "/images/cafe-window.jpg", caption: "caption5" },
-  { src: "/images/storefront.jpg", caption: "caption6" },
-  { src: "/images/dining.jpg", caption: "caption7" },
-  { src: "/images/latte.jpg", caption: "caption8" },
-  { src: "/images/hero-coffee.jpg", caption: "caption1" },
+  { src: `${BASE_PATH}/images/interior.jpg`, caption: "caption2" },
+  { src: `${BASE_PATH}/images/cafe-people.jpg`, caption: "caption3" },
+  { src: `${BASE_PATH}/images/counter.jpg`, caption: "caption4" },
+  { src: `${BASE_PATH}/images/cafe-window.jpg`, caption: "caption5" },
+  { src: `${BASE_PATH}/images/storefront.jpg`, caption: "caption6" },
+  { src: `${BASE_PATH}/images/dining.jpg`, caption: "caption7" },
+  { src: `${BASE_PATH}/images/latte.jpg`, caption: "caption8" },
+  { src: `${BASE_PATH}/images/hero-coffee.jpg`, caption: "caption1" },
 ] as const;
 
 export default async function GalleryPage({

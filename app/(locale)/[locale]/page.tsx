@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { formatPrice } from "@/lib/format";
-import type { Locale } from "@/i18n/routing";
+import { BASE_PATH, type Locale } from "@/i18n/routing";
 import { MENU_ITEMS } from "@/data/menu";
 
 export async function generateMetadata({
@@ -40,14 +40,19 @@ export default async function HomePage({
 
   return (
     <>
-      {/* Hero */}
+      {/* Hero — plain <img> with srcSet so phones get the 800px file
+          (next/image is unoptimized in the static export and would serve
+          the 1200px file to every viewport). fetchpriority=high: this is
+          the LCP element. */}
       <section className="relative">
-        <Image
-          src="/images/hero-coffee.jpg"
+        <img
+          src={`${BASE_PATH}/images/hero-coffee.jpg`}
+          srcSet={`${BASE_PATH}/images/hero-coffee-800.jpg 800w, ${BASE_PATH}/images/hero-coffee.jpg 1200w`}
+          sizes="100vw"
           alt={t("heroTitle")}
-          width={1600}
-          height={1067}
-          priority
+          width={1200}
+          height={800}
+          fetchPriority="high"
           className="h-[420px] w-full object-cover sm:h-[520px]"
         />
         <div className="absolute inset-0 bg-coffee-900/55" />
@@ -89,7 +94,7 @@ export default async function HomePage({
             </p>
           </div>
           <Image
-            src="/images/interior.jpg"
+            src={`${BASE_PATH}/images/interior.jpg`}
             alt={t("welcomeTitle")}
             width={1600}
             height={1097}

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
-import type { Locale } from "@/i18n/routing";
+import { BASE_PATH, type Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
   params,
@@ -56,7 +56,7 @@ export default async function AboutPage({
           <p className="mt-4 leading-relaxed text-coffee-700">{t("storyP3")}</p>
         </div>
         <Image
-          src="/images/cafe-people.jpg"
+          src={`${BASE_PATH}/images/cafe-people.jpg`}
           alt={t("storyTitle")}
           width={1600}
           height={1067}

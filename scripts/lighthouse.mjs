@@ -1,16 +1,14 @@
-// Runs Lighthouse against the built static site using a Playwright-launched
-// Chromium (chrome-launcher cannot start Chrome in this container).
-// Usage: node scripts/lighthouse.mjs
+// Runs Lighthouse (mobile + desktop, EN + VI) against the local static build.
+// Usage: CHROME_PATH=... node scripts/lighthouse.mjs
 import { chromium } from "playwright-core";
-import { spawnSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 
-const CHROME = process.env.CHROME_PATH;
+const PORT = 9223;
 const browser = await chromium.launch({
-  executablePath: CHROME,
-  args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--remote-debugging-port=9222"],
+  executablePath: process.env.CHROME_PATH,
+  args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", `--remote-debugging-port=${PORT}`],
 });
-const port = 9222;
 
 const runs = [
   { url: "http://localhost:3000/en/", out: "docs/lighthouse/en-mobile.json", preset: null },
@@ -19,24 +17,31 @@ const runs = [
   { url: "http://localhost:3000/vi/", out: "docs/lighthouse/vi-desktop.json", preset: "desktop" },
 ];
 
-for (const run of runs) {
-  const args = [
-    "lighthouse", run.url,
-    "--port", String(port),
-    "--output=json", `--output-path=${run.out}`,
-    "--only-categories=performance,accessibility,best-practices,seo",
-    "--quiet",
-  ];
-  if (run.preset) args.push("--preset=desktop");
-  const res = spawnSync("npx", args, { stdio: "inherit", env: { ...process.env, CHROME_PATH: CHROME } });
-  console.log(run.out, "exit", res.status);
+function runLh(run) {
+  return new Promise((resolve) => {
+    const args = [
+      "lighthouse", run.url,
+      "--port", String(PORT),
+      "--output=json", `--output-path=${run.out}`,
+      "--only-categories=performance,accessibility,best-practices,seo",
+      "--max-wait-for-load=30000",
+    ];
+    if (run.preset) args.push("--preset=desktop");
+    const p = spawn("npx", args, { stdio: "ignore", env: { ...process.env } });
+    p.on("exit", (code) => resolve(code));
+    setTimeout(() => { try { p.kill("SIGKILL"); } catch {} resolve(-1); }, 120000);
+  });
 }
 
+for (const run of runs) {
+  const code = await runLh(run);
+  console.log(run.out, "exit", code);
+}
 await browser.close();
 
 for (const run of runs) {
   try {
-    const r = JSON.parse((await import("node:fs")).readFileSync(run.out, "utf8"));
+    const r = JSON.parse(readFileSync(run.out, "utf8"));
     const c = r.categories;
     console.log(
       run.out,

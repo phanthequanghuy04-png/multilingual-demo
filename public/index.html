@@ -10,12 +10,12 @@
     var saved = (document.cookie.match(/(?:^|; )NEXT_LOCALE=([^;]*)/) || [])[1];
     var browser = (navigator.language || "en").toLowerCase().indexOf("vi") === 0 ? "vi" : "en";
     var locale = saved === "vi" || saved === "en" ? saved : browser;
-    window.location.replace("/" + locale + "/");
+    window.location.replace("/multilingual-demo/" + locale + "/");
   </script>
 </head>
 <body style="font-family: system-ui, sans-serif; text-align: center; padding: 4rem 1rem;">
   <h1>Hue Riverside Cafe</h1>
   <p>Choose your language / Chọn ngôn ngữ:</p>
-  <p><a href="/en/">English</a> &nbsp;·&nbsp; <a href="/vi/">Tiếng Việt</a></p>
+  <p><a href="/multilingual-demo/en/">English</a> &nbsp;·&nbsp; <a href="/multilingual-demo/vi/">Tiếng Việt</a></p>
 </body>
 </html>

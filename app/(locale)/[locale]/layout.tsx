@@ -18,7 +18,7 @@ const sans = Be_Vietnam_Pro({
 const display = Playfair_Display({
   variable: "--font-display",
   subsets: ["latin", "vietnamese"],
-  weight: ["600", "700"],
+  weight: ["700"],
 });
 
 // RTL-ready: dir is derived from the locale. No RTL locale is added yet
