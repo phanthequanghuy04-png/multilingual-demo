@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://phanthequanghuy04-png.github.io/multilingual-demo/sitemap.xml
