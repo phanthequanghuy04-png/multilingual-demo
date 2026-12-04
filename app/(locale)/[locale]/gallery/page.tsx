@@ -20,14 +20,14 @@ export async function generateMetadata({
 }
 
 const PHOTOS = [
-  { src: `${BASE_PATH}/images/interior.jpg`, caption: "caption2" },
-  { src: `${BASE_PATH}/images/cafe-people.jpg`, caption: "caption3" },
-  { src: `${BASE_PATH}/images/counter.jpg`, caption: "caption4" },
-  { src: `${BASE_PATH}/images/cafe-window.jpg`, caption: "caption5" },
-  { src: `${BASE_PATH}/images/storefront.jpg`, caption: "caption6" },
-  { src: `${BASE_PATH}/images/dining.jpg`, caption: "caption7" },
-  { src: `${BASE_PATH}/images/latte.jpg`, caption: "caption8" },
-  { src: `${BASE_PATH}/images/hero-coffee.jpg`, caption: "caption1" },
+  { src: `${BASE_PATH}/images/interior.webp`, caption: "caption2" },
+  { src: `${BASE_PATH}/images/cafe-people.webp`, caption: "caption3" },
+  { src: `${BASE_PATH}/images/counter.webp`, caption: "caption4" },
+  { src: `${BASE_PATH}/images/cafe-window.webp`, caption: "caption5" },
+  { src: `${BASE_PATH}/images/storefront.webp`, caption: "caption6" },
+  { src: `${BASE_PATH}/images/dining.webp`, caption: "caption7" },
+  { src: `${BASE_PATH}/images/latte.webp`, caption: "caption8" },
+  { src: `${BASE_PATH}/images/hero-coffee.webp`, caption: "caption1" },
 ] as const;
 
 export default async function GalleryPage({
@@ -58,7 +58,7 @@ export default async function GalleryPage({
               height={1067}
               className="h-60 w-full object-cover"
             />
-            <figcaption className="px-4 py-3 text-sm font-medium text-coffee-800">
+            <figcaption className="px-4 py-3 text-sm font-normal text-coffee-800">
               {t(photo.caption)}
             </figcaption>
           </figure>

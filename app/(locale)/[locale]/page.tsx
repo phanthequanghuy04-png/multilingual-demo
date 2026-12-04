@@ -40,21 +40,29 @@ export default async function HomePage({
 
   return (
     <>
-      {/* Hero — plain <img> with srcSet so phones get the 800px file
+      {/* Hero — <picture> serves WebP (62 KB on phones) with the JPG as
+          fallback; plain <img> with srcSet so phones get the 800px file
           (next/image is unoptimized in the static export and would serve
           the 1200px file to every viewport). fetchpriority=high: this is
           the LCP element. */}
       <section className="relative">
-        <img
-          src={`${BASE_PATH}/images/hero-coffee.jpg`}
-          srcSet={`${BASE_PATH}/images/hero-coffee-800.jpg 800w, ${BASE_PATH}/images/hero-coffee.jpg 1200w`}
-          sizes="100vw"
-          alt={t("heroTitle")}
-          width={1200}
-          height={800}
-          fetchPriority="high"
-          className="h-[420px] w-full object-cover sm:h-[520px]"
-        />
+        <picture>
+          <source
+            type="image/webp"
+            srcSet={`${BASE_PATH}/images/hero-coffee-800.webp 800w, ${BASE_PATH}/images/hero-coffee.webp 1200w`}
+            sizes="100vw"
+          />
+          <img
+            src={`${BASE_PATH}/images/hero-coffee.jpg`}
+            srcSet={`${BASE_PATH}/images/hero-coffee-800.jpg 800w, ${BASE_PATH}/images/hero-coffee.jpg 1200w`}
+            sizes="100vw"
+            alt={t("heroTitle")}
+            width={1200}
+            height={800}
+            fetchPriority="high"
+            className="h-[420px] w-full object-cover sm:h-[520px]"
+          />
+        </picture>
         <div className="absolute inset-0 bg-coffee-900/55" />
         <div className="absolute inset-0 flex items-center">
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
@@ -67,13 +75,13 @@ export default async function HomePage({
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href={`/${loc}/menu/`}
-                className="min-h-12 rounded-full bg-cream-50 px-6 py-3 font-semibold text-coffee-900 transition hover:bg-white"
+                className="min-h-12 rounded-full bg-cream-50 px-6 py-3 font-bold text-coffee-900 transition hover:bg-white"
               >
                 {t("heroCtaMenu")}
               </Link>
               <Link
                 href={`/${loc}/contact/`}
-                className="min-h-12 rounded-full border-2 border-cream-50 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+                className="min-h-12 rounded-full border-2 border-cream-50 px-6 py-3 font-bold text-white transition hover:bg-white/10"
               >
                 {t("heroCtaBook")}
               </Link>
@@ -94,10 +102,11 @@ export default async function HomePage({
             </p>
           </div>
           <Image
-            src={`${BASE_PATH}/images/interior.jpg`}
+            src={`${BASE_PATH}/images/interior.webp`}
             alt={t("welcomeTitle")}
-            width={1600}
-            height={1097}
+            width={1200}
+            height={823}
+            sizes="(max-width: 768px) 100vw, 50vw"
             className="h-72 w-full rounded-2xl object-cover"
           />
         </div>
@@ -147,7 +156,7 @@ export default async function HomePage({
                 <p className="mt-1 text-sm leading-relaxed text-coffee-700">
                   {item.description[loc]}
                 </p>
-                <p className="mt-3 font-semibold text-coffee-800">
+                <p className="mt-3 font-bold text-coffee-800">
                   {formatPrice(item.priceVnd, loc)}
                 </p>
               </article>
@@ -155,7 +164,7 @@ export default async function HomePage({
         </div>
         <Link
           href={`/${loc}/menu/`}
-          className="mt-7 inline-block min-h-12 rounded-full bg-coffee-800 px-6 py-3 font-semibold text-white transition hover:bg-coffee-700"
+          className="mt-7 inline-block min-h-12 rounded-full bg-coffee-800 px-6 py-3 font-bold text-white transition hover:bg-coffee-700"
         >
           {t("menuPreviewCta")}
         </Link>
@@ -177,7 +186,7 @@ export default async function HomePage({
                 <blockquote className="leading-relaxed text-cream-100">
                   “{quote.text}”
                 </blockquote>
-                <figcaption className="mt-4 text-sm font-semibold text-coffee-300">
+                <figcaption className="mt-4 text-sm font-bold text-coffee-300">
                   — {quote.author}
                 </figcaption>
               </figure>
@@ -195,13 +204,13 @@ export default async function HomePage({
           <dl className="mt-4 space-y-2 text-coffee-700">
             <div className="flex justify-between gap-4">
               <dt>{t("hoursWeekday")}</dt>
-              <dd className="font-semibold text-coffee-900">
+              <dd className="font-bold text-coffee-900">
                 {t("hoursWeekdayTime")}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt>{t("hoursWeekend")}</dt>
-              <dd className="font-semibold text-coffee-900">
+              <dd className="font-bold text-coffee-900">
                 {t("hoursWeekendTime")}
               </dd>
             </div>
@@ -212,7 +221,7 @@ export default async function HomePage({
           <p className="mt-3 leading-relaxed">{t("visitText")}</p>
           <Link
             href={`/${loc}/contact/`}
-            className="mt-5 inline-block min-h-12 rounded-full bg-white px-6 py-3 font-semibold text-leaf-700 transition hover:bg-cream-100"
+            className="mt-5 inline-block min-h-12 rounded-full bg-white px-6 py-3 font-bold text-leaf-700 transition hover:bg-cream-100"
           >
             {t("visitCta")}
           </Link>

@@ -56,10 +56,10 @@ export default async function AboutPage({
           <p className="mt-4 leading-relaxed text-coffee-700">{t("storyP3")}</p>
         </div>
         <Image
-          src={`${BASE_PATH}/images/cafe-people.jpg`}
+          src={`${BASE_PATH}/images/cafe-people.webp`}
           alt={t("storyTitle")}
-          width={1600}
-          height={1067}
+          width={1200}
+          height={800}
           className="h-80 w-full rounded-2xl object-cover"
         />
       </div>
