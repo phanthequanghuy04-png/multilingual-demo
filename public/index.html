@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hue Riverside Cafe</title>
+  <meta name="description" content="Hue Riverside Cafe — a small family cafe in Hue, Vietnam. English / Tiếng Việt." />
+  <script>
+    // Static host (GitHub Pages): no server proxy, so redirect client-side.
+    var saved = (document.cookie.match(/(?:^|; )NEXT_LOCALE=([^;]*)/) || [])[1];
+    var browser = (navigator.language || "en").toLowerCase().indexOf("vi") === 0 ? "vi" : "en";
+    var locale = saved === "vi" || saved === "en" ? saved : browser;
+    window.location.replace("/" + locale + "/");
+  </script>
+</head>
+<body style="font-family: system-ui, sans-serif; text-align: center; padding: 4rem 1rem;">
+  <h1>Hue Riverside Cafe</h1>
+  <p>Choose your language / Chọn ngôn ngữ:</p>
+  <p><a href="/en/">English</a> &nbsp;·&nbsp; <a href="/vi/">Tiếng Việt</a></p>
+</body>
+</html>

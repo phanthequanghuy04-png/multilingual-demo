@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+
+  --color-cream-50: #faf6ef;
+  --color-cream-100: #f3ecdd;
+  --color-cream-200: #e7dac0;
+  --color-coffee-100: #e9ddd0;
+  --color-coffee-300: #b99b7d;
+  --color-coffee-500: #8a6a4b;
+  --color-coffee-700: #5d4128;
+  --color-coffee-800: #46301d;
+  --color-coffee-900: #2e1f12;
+  --color-leaf-500: #5b7a4e;
+  --color-leaf-700: #3f5a35;
+}
+
+/* RTL-ready: only logical properties are used anywhere in this file.
+   Never use margin-left / margin-right / padding-left / padding-right
+   or float: left / right. Tailwind's ms- / me- / ps- / pe- / start- /
+   end- utilities are the logical equivalents. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream-50);
+  color: var(--color-coffee-900);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background-color: var(--color-coffee-300);
+  color: var(--color-coffee-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-leaf-500);
+  outline-offset: 2px;
+}
