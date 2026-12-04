@@ -137,19 +137,19 @@ export default function BookingForm({
         </p>
         <dl className="mt-6 space-y-2 text-sm">
           <div className="flex gap-2">
-            <dt className="font-semibold text-coffee-900">{t.nameLabel}:</dt>
+            <dt className="font-bold text-coffee-900">{t.nameLabel}:</dt>
             <dd className="text-coffee-700">{name}</dd>
           </div>
           <div className="flex gap-2">
-            <dt className="font-semibold text-coffee-900">{t.dateLabel}:</dt>
+            <dt className="font-bold text-coffee-900">{t.dateLabel}:</dt>
             <dd className="text-coffee-700">{summaryDate}</dd>
           </div>
           <div className="flex gap-2">
-            <dt className="font-semibold text-coffee-900">{t.timeLabel}:</dt>
+            <dt className="font-bold text-coffee-900">{t.timeLabel}:</dt>
             <dd className="text-coffee-700">{time}</dd>
           </div>
           <div className="flex gap-2">
-            <dt className="font-semibold text-coffee-900">
+            <dt className="font-bold text-coffee-900">
               {t.guestsLabel}:
             </dt>
             <dd className="text-coffee-700">{guestsText}</dd>
@@ -167,7 +167,7 @@ export default function BookingForm({
             setNotes("");
             setErrors({});
           }}
-          className="mt-6 rounded-full border border-coffee-300 px-5 py-2.5 text-sm font-medium text-coffee-800 transition hover:bg-cream-100"
+          className="mt-6 rounded-full border border-coffee-300 px-5 py-2.5 text-sm font-normal text-coffee-800 transition hover:bg-cream-100"
         >
           {t.bookAnother}
         </button>
@@ -188,7 +188,7 @@ export default function BookingForm({
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="bk-name" className="text-sm font-semibold text-coffee-900">
+          <label htmlFor="bk-name" className="text-sm font-bold text-coffee-900">
             {t.nameLabel} *
           </label>
           <input
@@ -210,7 +210,7 @@ export default function BookingForm({
         </div>
 
         <div>
-          <label htmlFor="bk-email" className="text-sm font-semibold text-coffee-900">
+          <label htmlFor="bk-email" className="text-sm font-bold text-coffee-900">
             {t.emailLabel} *
           </label>
           <input
@@ -232,7 +232,7 @@ export default function BookingForm({
         </div>
 
         <div>
-          <label htmlFor="bk-date" className="text-sm font-semibold text-coffee-900">
+          <label htmlFor="bk-date" className="text-sm font-bold text-coffee-900">
             {t.dateLabel} *
           </label>
           <input
@@ -252,7 +252,7 @@ export default function BookingForm({
         </div>
 
         <div>
-          <label htmlFor="bk-time" className="text-sm font-semibold text-coffee-900">
+          <label htmlFor="bk-time" className="text-sm font-bold text-coffee-900">
             {t.timeLabel} *
           </label>
           <select
@@ -278,7 +278,7 @@ export default function BookingForm({
         </div>
 
         <div>
-          <label htmlFor="bk-guests" className="text-sm font-semibold text-coffee-900">
+          <label htmlFor="bk-guests" className="text-sm font-bold text-coffee-900">
             {t.guestsLabel} *
           </label>
           <input
@@ -300,7 +300,7 @@ export default function BookingForm({
         </div>
 
         <div>
-          <label htmlFor="bk-notes" className="text-sm font-semibold text-coffee-900">
+          <label htmlFor="bk-notes" className="text-sm font-bold text-coffee-900">
             {t.notesLabel}
           </label>
           <input
@@ -317,7 +317,7 @@ export default function BookingForm({
       <button
         type="submit"
         disabled={sending}
-        className="mt-7 min-h-12 w-full rounded-full bg-coffee-800 px-6 py-3 font-semibold text-white transition hover:bg-coffee-700 disabled:opacity-60 sm:w-auto"
+        className="mt-7 min-h-12 w-full rounded-full bg-coffee-800 px-6 py-3 font-bold text-white transition hover:bg-coffee-700 disabled:opacity-60 sm:w-auto"
       >
         {sending ? t.sending : t.submit}
       </button>

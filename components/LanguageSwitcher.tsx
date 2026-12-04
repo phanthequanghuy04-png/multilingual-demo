@@ -43,7 +43,7 @@ export default function LanguageSwitcher({
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={label}
-        className="flex min-h-11 items-center gap-2 rounded-full border border-coffee-300 bg-white/80 px-4 py-2 text-sm font-medium text-coffee-800 transition hover:bg-white"
+        className="flex min-h-11 items-center gap-2 rounded-full border border-coffee-300 bg-white/80 px-4 py-2 text-sm font-normal text-coffee-800 transition hover:bg-white"
       >
         <span aria-hidden="true">🌐</span>
         <span>{LABELS[locale]}</span>
@@ -64,7 +64,7 @@ export default function LanguageSwitcher({
                 onClick={() => onPick(loc)}
                 className={`flex w-full items-center justify-between px-4 py-3 text-start text-sm transition hover:bg-cream-100 ${
                   loc === locale
-                    ? "font-semibold text-coffee-800"
+                    ? "font-bold text-coffee-800"
                     : "text-coffee-700"
                 }`}
               >

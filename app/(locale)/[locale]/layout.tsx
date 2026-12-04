@@ -12,7 +12,7 @@ import "../../globals.css";
 const sans = Be_Vietnam_Pro({
   variable: "--font-sans",
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "700"],
 });
 
 const display = Playfair_Display({

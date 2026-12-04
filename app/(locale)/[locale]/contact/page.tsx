@@ -72,13 +72,13 @@ export default async function ContactPage({
           </h2>
           <dl className="mt-5 space-y-4 text-coffee-700">
             <div>
-              <dt className="text-sm font-semibold text-coffee-900">
+              <dt className="text-sm font-bold text-coffee-900">
                 {t("addressLabel")}
               </dt>
               <dd className="mt-1">{t("address")}</dd>
             </div>
             <div>
-              <dt className="text-sm font-semibold text-coffee-900">
+              <dt className="text-sm font-bold text-coffee-900">
                 {t("phoneLabel")}
               </dt>
               <dd className="mt-1">
@@ -88,7 +88,7 @@ export default async function ContactPage({
               </dd>
             </div>
             <div>
-              <dt className="text-sm font-semibold text-coffee-900">
+              <dt className="text-sm font-bold text-coffee-900">
                 {t("emailLabel")}
               </dt>
               <dd className="mt-1">
@@ -101,7 +101,7 @@ export default async function ContactPage({
               </dd>
             </div>
             <div>
-              <dt className="text-sm font-semibold text-coffee-900">
+              <dt className="text-sm font-bold text-coffee-900">
                 {t("hoursLabel")}
               </dt>
               <dd className="mt-1">{t("hours")}</dd>

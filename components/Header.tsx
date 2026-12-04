@@ -68,7 +68,7 @@ export default function Header({
                 key={key}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                className={`rounded-full px-4 py-2 text-sm font-normal transition ${
                   active
                     ? "bg-coffee-800 text-white"
                     : "text-coffee-700 hover:bg-cream-100"
@@ -84,7 +84,7 @@ export default function Header({
           <LanguageSwitcher label={labels.switcherLabel} locale={locale} />
           <Link
             href={`/${locale}/contact/`}
-            className="hidden min-h-11 items-center rounded-full bg-leaf-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-leaf-500 sm:flex"
+            className="hidden min-h-11 items-center rounded-full bg-leaf-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-leaf-500 sm:flex"
           >
             {labels.bookTable}
           </Link>
@@ -116,7 +116,7 @@ export default function Header({
                   <Link
                     href={href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-lg px-3 py-3 font-medium text-coffee-800 hover:bg-cream-100"
+                    className="block rounded-lg px-3 py-3 font-normal text-coffee-800 hover:bg-cream-100"
                   >
                     {labels[key]}
                   </Link>
@@ -127,7 +127,7 @@ export default function Header({
               <Link
                 href={`/${locale}/contact/`}
                 onClick={() => setOpen(false)}
-                className="mt-2 block rounded-full bg-leaf-700 px-4 py-3 text-center font-semibold text-white"
+                className="mt-2 block rounded-full bg-leaf-700 px-4 py-3 text-center font-bold text-white"
               >
                 {labels.bookTable}
               </Link>

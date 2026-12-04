@@ -69,12 +69,12 @@ export default async function MenuPage({
                       <h3 className="font-bold text-coffee-900">
                         {item.name[loc]}
                         {item.popular && (
-                          <span className="ms-2 rounded-full bg-leaf-700 px-2.5 py-0.5 align-middle text-xs font-semibold text-white">
+                          <span className="ms-2 rounded-full bg-leaf-700 px-2.5 py-0.5 align-middle text-xs font-bold text-white">
                             {t("popular")}
                           </span>
                         )}
                         {item.vegetarian && (
-                          <span className="ms-2 rounded-full bg-cream-100 px-2.5 py-0.5 align-middle text-xs font-semibold text-coffee-700">
+                          <span className="ms-2 rounded-full bg-cream-100 px-2.5 py-0.5 align-middle text-xs font-bold text-coffee-700">
                             {t("veg")}
                           </span>
                         )}

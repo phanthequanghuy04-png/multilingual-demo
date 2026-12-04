@@ -19,7 +19,7 @@ export default function Footer({ locale }: { locale: Locale }) {
           </p>
         </div>
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wide">
+          <h2 className="text-sm font-bold uppercase tracking-wide">
             {t("quickLinks")}
           </h2>
           <ul className="mt-3 space-y-2 text-sm">
@@ -38,7 +38,7 @@ export default function Footer({ locale }: { locale: Locale }) {
           </ul>
         </div>
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wide">
+          <h2 className="text-sm font-bold uppercase tracking-wide">
             {t("contact")}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-cream-200">
@@ -48,7 +48,7 @@ export default function Footer({ locale }: { locale: Locale }) {
             <br />
             hello@hueriverside.example
           </p>
-          <h2 className="mt-6 text-sm font-semibold uppercase tracking-wide">
+          <h2 className="mt-6 text-sm font-bold uppercase tracking-wide">
             {t("hours")}
           </h2>
           <p className="mt-3 text-sm text-cream-200">{t("hoursText")}</p>
